@@ -12,6 +12,7 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);   // address may be 0x3F on some modules
 #define GREEN_LED  2
 #define RED_LED    3
 #define BUZZER     4
+//SDA HIYA A4
 
 #define LOCKED_ANGLE    0
 #define UNLOCKED_ANGLE  90
