@@ -1,6 +1,10 @@
 #include <SPI.h>
 #include <MFRC522.h>
 #include <Servo.h>
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);   // address may be 0x3F on some modules
 
 #define SS_PIN     10
 #define RST_PIN    9
@@ -41,6 +45,11 @@ bool isAuthorized() {
 
 void accessGranted() {
   Serial.println("Access granted");
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Access Granted");
+  lcd.setCursor(0, 1);
+  lcd.print("Door opening...");
 
   doorServo.attach(SERVO_PIN);
   doorServo.write(UNLOCKED_ANGLE);
@@ -56,22 +65,43 @@ void accessGranted() {
   delay(500);
   doorServo.detach();                // stops jitter and saves power
   digitalWrite(GREEN_LED, LOW);
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Scan your card");
+  lcd.setCursor(0, 1);
+  lcd.print("to enter");
 }
 
 void accessDenied() {
   Serial.println("Access denied");
-
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Access Denied");
+  lcd.setCursor(0, 1);
+  lcd.print("Try again");
+ 
   digitalWrite(RED_LED, HIGH);
   digitalWrite(BUZZER, HIGH);
   delay(DENIED_BEEP);
   digitalWrite(BUZZER, LOW);
   digitalWrite(RED_LED, LOW);
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("Scan your card");
+  lcd.setCursor(0, 1);
+  lcd.print("to enter");
 }
 
 void setup() {
   Serial.begin(9600);
   SPI.begin();
   rfid.PCD_Init();
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("Scan your card");
+  lcd.setCursor(0, 1);
+  lcd.print("to enter");
 
   pinMode(GREEN_LED, OUTPUT);
   pinMode(RED_LED, OUTPUT);
