@@ -11,12 +11,12 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);   // address may be 0x3F on some modules
 #define SERVO_PIN  6
 #define GREEN_LED  2
 #define RED_LED    3
-#define BUZZER     4
+#define BUZZER     7
 //SDA HIYA A4
 
 #define LOCKED_ANGLE    0
 #define UNLOCKED_ANGLE  90
-#define OPEN_TIME       8000  // how long the door stays open (ms)
+#define OPEN_TIME       5000  // how long the door stays open (ms)
 #define GRANTED_BEEP    200 
 #define DENIED_BEEP     1000
 
