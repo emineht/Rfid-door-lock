@@ -44,7 +44,7 @@ An Arduino-based door lock that opens with an RFID card instead of a key. An RC5
 | Servo signal | D6 |
 | Green LED | D2 |
 | Red LED | D3 |
-| Buzzer | D4 |
+| Buzzer | D7 |
 | LCD SDA | A4 |
 | LCD SCL | A5 |
 | LCD VCC / GND | 5V / GND |
