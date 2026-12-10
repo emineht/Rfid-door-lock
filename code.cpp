@@ -18,7 +18,8 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);   // address may be 0x3F on some modules
 #define UNLOCKED_ANGLE  90
 #define OPEN_TIME       5000  // how long the door stays open (ms)
 #define GRANTED_BEEP    200 
-#define DENIED_BEEP     1000
+#define DENIED_BEEP     1500
+#define DENIED_LCDM     2000
 
 MFRC522 rfid(SS_PIN, RST_PIN);
 Servo doorServo;
@@ -86,6 +87,8 @@ void accessDenied() {
   delay(DENIED_BEEP);
   digitalWrite(BUZZER, LOW);
   digitalWrite(RED_LED, LOW);
+  delay(DENIED_LCDM - DENIED_BEEP);
+  
   lcd.clear();
   lcd.setCursor(0, 0);
   lcd.print("Scan your card");
