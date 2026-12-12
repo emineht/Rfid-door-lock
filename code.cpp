@@ -14,8 +14,8 @@ LiquidCrystal_I2C lcd(0x27, 16, 2);   // address may be 0x3F on some modules
 #define BUZZER     7
 //SDA HIYA A4
 
-#define LOCKED_ANGLE    0
-#define UNLOCKED_ANGLE  90
+#define LOCKED_ANGLE    90
+#define UNLOCKED_ANGLE  180
 #define OPEN_TIME       5000  // how long the door stays open (ms)
 #define GRANTED_BEEP    200 
 #define DENIED_BEEP     1500
@@ -54,7 +54,11 @@ void accessGranted() {
   lcd.print("Door opening...");
 
   doorServo.attach(SERVO_PIN);
-  doorServo.write(UNLOCKED_ANGLE);
+  for (int angle = LOCKED_ANGLE; angle <= UNLOCKED_ANGLE; angle++) {
+    doorServo.write(angle);
+    delay(20);
+  }
+  
   digitalWrite(GREEN_LED, HIGH);
 
   digitalWrite(BUZZER, HIGH);
@@ -63,8 +67,12 @@ void accessGranted() {
 
   delay(OPEN_TIME - GRANTED_BEEP);   // keep door open
 
-  doorServo.write(LOCKED_ANGLE);
-  delay(500);
+   for (int angle = UNLOCKED_ANGLE; angle >= LOCKED_ANGLE; angle--) {
+    doorServo.write(angle);
+    delay(20);
+  }
+
+  delay(400);
   doorServo.detach();                // stops jitter and saves power
   digitalWrite(GREEN_LED, LOW);
   lcd.clear();
