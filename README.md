@@ -1,6 +1,6 @@
 # RFID Smart Door Lock System
 
-An Arduino-based door lock that opens with an RFID card instead of a key. An RC522 reader scans the card, the Arduino checks its UID against a list of authorized cards, and a servo slowly opens the door. A 16x2 I2C LCD, LEDs and a buzzer give feedback.
+An Arduino-based door lock that opens with an RFID card instead of a key. An RC522 reader scans the card, the Arduino checks its UID against a list of authorized cards, and a servo opens the barrier. A 16x2 I2C LCD, LEDs and a buzzer give feedback.
 
 ## Features
 
@@ -14,8 +14,8 @@ An Arduino-based door lock that opens with an RFID card instead of a key. An RC5
 1. The system starts locked and the LCD shows "Scan your card".
 2. A card is held near the RC522 reader.
 3. The Arduino reads the UID and compares it with the authorized list.
-4. **Authorized:** green LED on, short beep (200 ms), LCD shows "Access Granted", servo slowly opens the door, waits 5 seconds, then slowly locks again.
-5. **Unauthorized:** red LED on, long beep (1000 ms), LCD shows "Access Denied", door stays locked.
+4. **Authorized:** green LED on, short beep (200 ms), LCD shows "Access Granted", servo slowly opens the barrier, waits 5 seconds, then slowly closes again.
+5. **Unauthorized:** red LED on, long beep (2000 ms), LCD shows "Access Denied", barrier stays closed.
 
 ## Hardware
 
